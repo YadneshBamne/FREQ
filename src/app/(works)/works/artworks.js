@@ -1,0 +1,61 @@
+export const artworks = [
+  { id: 6, title: 'Pastoral, Unsupervised', artist: 'Jules Canto', category: 'New naïve', start: 480, step: 25,
+    technique: 'Digital painting · simulated impasto',
+    description: 'A cow leans so close that the landscape becomes an afterthought. Monumental curiosity, a pink horizon of a nose, and a countryside happily unaware of good taste. This is a portrait of the world before it learned to be embarrassed.',
+    note: 'Canto makes small encounters feel enormous. The exaggerated eyes turn looking into the subject of the work itself.',
+    palette: 'Sky blue, grass green, unapologetic pink' },
+  { id: 7, title: 'A Very Important Duck', artist: 'Ada Wren', category: 'Quiet absurdity', start: 360, step: 20,
+    technique: 'Digital painting · chalk and oil-pastel texture',
+    description: 'White plumage fills the frame with the composure of a royal portrait. A reed, a water lily and a patch of reflected gold are the only witnesses. The joke is gentle: dignity belongs to whoever is willing to sit for it.',
+    note: 'Wren gives ordinary creatures the space usually reserved for monuments. The deep blue makes a simple glance feel ceremonial.',
+    palette: 'Ultramarine, chalk white, marigold' },
+  { id: 5, title: 'The Art of Doing Nothing', artist: 'Mira Solen', category: 'Everyday rituals', start: 720, step: 40,
+    technique: 'Digital painting · layered brushwork',
+    description: 'In a room the colour of deep water, a man lets the afternoon arrive without answering it. Steam rises, leaves hold their shadows, and a yellow chair becomes a small private sun. Nothing happens. Everything has already happened.',
+    note: 'Solen treats rest as a deliberate act. The sharp geometry of the light interrupts a room otherwise built from slow, soft gestures.',
+    palette: 'Petrol blue, ochre, terracotta' },
+  { id: 4, title: 'Before the First Word', artist: 'Noé Bellier', category: 'Everyday rituals', start: 840, step: 50,
+    technique: 'Digital painting · romantic light and impasto',
+    description: 'A bouquet waits behind a back. Two shadows have already begun the conversation their owners cannot quite start. Between the warm wall and the empty street, the smallest hesitation expands into an entire summer.',
+    note: 'Bellier places the emotional centre just outside the action. The hidden flowers and the watchful dog tell the story before either figure speaks.',
+    palette: 'Honey gold, faded blue, brick red' },
+  { id: 2, title: 'A Small Act of Defiance', artist: 'Alma Ferran', category: 'Impossible labour', start: 650, step: 25,
+    technique: 'Digital assemblage · simulated plaster and paint',
+    description: 'A tiny worker attempts to repaint a world that is overwhelmingly orange. The white stroke is both a practical task and an unreasonable ambition. Ropes, buckets and shadows insist on gravity while the scale of the gesture refuses it.',
+    note: 'Ferran turns maintenance into a miniature epic. The worker seems to inhabit the painting’s thick surface rather than a space behind it.',
+    palette: 'Vermilion, plaster white, workwear blue' },
+  { id: 3, title: 'Zeus, After Hours', artist: 'Elias Varro', category: 'Myths off duty', start: 1200, step: 50,
+    technique: 'Digital painting · simulated oil and chiaroscuro',
+    description: 'Thunder can wait. Beneath three billiard lamps, a god exchanges cosmic authority for the difficult geometry of one clean shot. The green felt becomes his firmament, and the next small collision is, for a moment, the only fate that matters.',
+    note: 'Varro borrows the theatrical weight of a history painting for an entirely unheroic evening. Divine power meets the stubborn rules of a game.',
+    palette: 'Billiard green, warm ivory, tobacco brown' },
+  { id: 1, title: 'The Weight of a Smile', artist: 'Léon Vey', category: 'Split identities', start: 980, step: 50,
+    technique: 'Digital painting · faceted impasto study',
+    description: 'A face assembles itself from triangles, unequal eyes and one perfectly round red nose. The costume promises delight; the gaze withholds it. Across this fractured portrait, comedy and melancholy occupy the same small room.',
+    note: 'Vey uses hard edges to describe a feeling without edges. The raised paint texture makes each fragment seem both fragile and fixed.',
+    palette: 'Slate blue, mustard, carmine, bone' },
+  { id: 9, title: 'Time Has Left the Room', artist: 'Inès Varo', category: 'Elastic realities', start: 1600, step: 100,
+    technique: 'Digital collage · pop-surrealist colour study',
+    description: 'Clocks soften, architecture floats and eyes wander off to see the world for themselves. Nothing obeys its assigned role. The scene reads like a postcard sent from the moment just before waking, when contradiction still feels perfectly reasonable.',
+    note: 'Varo arranges familiar dream symbols into an exuberant argument against the clock. Flat colour keeps the impossible unusually matter-of-fact.',
+    palette: 'Electric blue, lemon yellow, candy pink' },
+  { id: 10, title: 'An Excellent Day to Panic', artist: 'Otto Vale', category: 'Elastic realities', start: 560, step: 25,
+    technique: 'Digital print study · simulated stipple and screen ink',
+    description: 'A respectable suit tries to contain a head full of spirals. Roads lead to doors that lead to more roads; even the clouds appear to be thinking too hard. Anxiety becomes a bright public spectacle, caught between a warning poster and a very good joke.',
+    note: 'Vale treats visual noise as emotional weather. The restricted palette makes every dot and curve feel like part of the same escalating thought.',
+    palette: 'Signal red, carbon black, paper white, yellow' },
+  { id: 8, title: 'The Minister of Silence', artist: 'Lucien Fable', category: 'Split identities', start: 1400, step: 100,
+    technique: 'Digital painting · surreal portrait in simulated oils',
+    description: 'A pinstripe suit, a fresh carnation, a room full of inherited authority. Everything is in its proper place except the face. The fish says nothing, which only makes him seem more powerful. An entire social order balances on the confidence of a well-cut jacket.',
+    note: 'Fable lets one impossible detail unsettle an otherwise convincing portrait. The warm interior draws us in before we notice how little we understand.',
+    palette: 'Burnished amber, walnut, ivory, silver' },
+].map((art, index) => ({ ...art, lot: String(index + 1).padStart(2, '0'), image: `https://media.prettysites.io/products/oddroom/v1/art/painting-${art.id}.webp`, year: 2026 }));
+
+export const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+export function minimumBid(art, bids) { return bids[art.id] ? bids[art.id].amount + art.step : art.start; }
+export function validateBid(amount, minimum, step) {
+  const value = Number(amount);
+  if (!Number.isFinite(value) || !Number.isInteger(value) || value < minimum) return `Enter ${money(minimum)} or more`;
+  if ((value - minimum) % step !== 0) return `Increase the bid in steps of ${money(step)}`;
+  return '';
+}
